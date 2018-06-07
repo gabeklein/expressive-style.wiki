@@ -26,3 +26,6 @@ const SayHello = () => do {
 }
 ```
 > So, here's where the `do { }` makes the ✨ happen. `do` is telling babel to start interpreting everything inside the brackets `{}` as expressive-react. This effectively makes expressive a [DSL (Domain Specific Language)](https://en.wikipedia.org/wiki/Domain-specific_language). Think of it like how `<script>` & `<style>` tags tell html that *"everything inside is a separate language"* or how `/regex/` is it's own syntax within the slashes, but returns a javascript object as the output of what that code described.
+
+### Pardon the construction 🏗
+This page is WIP but more on the way soon!

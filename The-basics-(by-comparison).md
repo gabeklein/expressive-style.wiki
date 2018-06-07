@@ -13,7 +13,8 @@ var Hello = () => (
 ```
 ```js
 //left hand side of `>` is non-parsed simple child of element.
-//Anything can go there, vars, math, calls, etc.
+//Anything (syntax-wise) can go there, vars, math, calls, etc.
+//Expects string or React.Element
 
 var Hello = () => do {
   span > "Hello Expressive";

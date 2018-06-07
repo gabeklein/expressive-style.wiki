@@ -71,6 +71,7 @@ var WithKids = ({ baz }) => (
 ```
 
 ```js
+//each `do{}` represents a new context within the element it's affixed to
 //named template, also shorthand for text props (when an argument)
 
 var WithKids = ({ baz }) => do {

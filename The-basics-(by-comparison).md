@@ -1,12 +1,12 @@
 ## How does Expressive stack up against JSX?
 
-Here we're going to rapid-fire apples-for-apples comparisons between JSX and equivalent Expressive code. That way you can get a sense of why expressive is easier on the eyes. If you want to understand what you're looking at, check the wiki for a step-by-step run down.
+Here we're going to rapid-fire apples-for-apples comparisons between JSX and equivalent Expressive code. That way you can get a sense of why expressive is easier on the eyes. If you want to understand what you're looking at, check [here](https://github.com/gabeklein/expressive-react/wiki/Nerdy-Explanation) for a step-by-step run down.
 
 Only examples here are ones where JSX *is even comparable* in functionality without being full blown components.
 
 ### Hello World
 
-```js
+```jsx
 var Hello = () => (
   <span>Hello World</span>
 )
@@ -23,7 +23,7 @@ var Hello = () => do {
 
 ### Hello Somebody
 
-```js
+```jsx
 var Hello = ({ name }) => (
   <span>Hello {name}</span>
 )
@@ -39,33 +39,60 @@ var Hello = ({ name }) => do {
 
 ### What about children?
 
-```js
+```jsx
 var WithKids = () => (
-  <SomeComponent>
-    <Child1/>
-    <Child2>
-      <Child3/>
-    </Child2>
-  </SomeComponent>
+  <Parent>
+    <Child/>
+    <GrandChild>
+      <GreatGrandChild/>
+    </GrandChild>
+  </Parent>
 )
 ```
 ```js
 //each `do{}` represents a new context within the element it's affixed to
-//empty parenthesis are optional
+//empty parens are optional
 
 var WithKids = () => do {
-  SomeComponent(), do {
-    Child1(); 
-    Child2, do {
-      Child3;
+  Parent(), do {
+    Child(); 
+    GrandChild, do {
+      AwesomeGrandChild;
     };
   }
 }
 ```
 
+### Nested Elements (elements wrapping only one child)
+
+```jsx
+var DeeplyNested = ({ baz, ipsum }) => (
+  <Parent some = "prop">
+    <Child foo = "bar">
+      <GrandChild bar = {baz}>
+        <GreatGrandChild>
+          <AmazingGrandChild>When will it end??</AmazingGrandChild>
+        </GreatGrandChild>
+      </GrandChild>
+    </Child>
+  </Parent>
+)
+```
+```js
+//right-hand side of `>>` is parsed element-child of left-hand
+
+var DeeplyNested = ({ baz, ipsum }) => do {
+  Parent(some `prop`) >>
+    Child(foo `bar`) >> 
+      GrandChild(bar = baz) >>
+        GreatGrandChild >> 
+          AmazingGrandChild `Actually that wasn't so hard.`
+}
+```
+
 ### Let's see props
 
-```js
+```jsx
 var WithProps = ({ baz }) => (
   <SomeComponent 
     foo = "bar" 
@@ -88,35 +115,27 @@ var WithProps = ({ baz }) => do {
 }
 ```
 
-### Spread Props, Truthy Props, and object-style inclusions
+### Spread Props, Truthy Props, and even Object-style inclusions
 
-```js
+```jsx
 //isSpecial = "true"
 
 var WithPassThroughProps = ({ foo, ...rest }) => (
   <SomeComponent isSpecial { ...rest } />
-    <AnotherComponent 
-      foo = {foo} 
-      bar = "baz" 
-      baz = 3 />
+    <AnotherComponent foo = {foo} bar = "baz" baz = {3} />
   </SomeComponent>
 )
 ```
 ```js
 var WithPassThroughProps = ({ foo, ...rest }) => do {
-  SomeComponent(isSpecial, ...rest), do {
-    AnotherComponent(
-      +foo, 
-      bar `baz`, 
-      baz = 3
-    )
-  }
+  SomeComponent(isSpecial, ...rest) >>
+    AnotherComponent(+foo, bar `baz`, baz = 3)
 }
 ```
 
 ### What about children *and* props?
 
-```js
+```jsx
 var WithBoth = ({ baz, ipsum }) => (
   <SomeComponent
     lorem = { ipsum }
@@ -127,11 +146,11 @@ var WithBoth = ({ baz, ipsum }) => (
 )
 ```
 ```js
+//props and children can exist in same space
+//assignments are props. Calls, strings, and sequences are elements.
+
 var WithBoth = ({ baz, ipsum }) => do {
   SomeComponent, do {
-    //props and children can exist in same space
-    //assignments are props. Calls, strings, and sequences are elements.
-
     lorem = ipsum;
     something = "else";
 
@@ -141,33 +160,9 @@ var WithBoth = ({ baz, ipsum }) => do {
 }
 ```
 
-### Nested Elements (elements wrapping only one child)
-
-```js
-var DeeplyNested = ({ baz, ipsum }) => (
-  <SomeComponent some = "prop">
-    <Child1 foo = "bar">
-      <Child2 bar = {baz}>
-        <Child3>When will it end??</Child3>
-      </Child2>
-    </Child1>
-  </SomeComponent>
-)
-```
-```js
-var DeeplyNested = ({ baz, ipsum }) => do {
-  //right-hand side of `>>` is parsed element-child of left-hand
-
-  SomeComponent(some `prop`) >>
-    Child1(foo `bar`) >> 
-      Child2(bar = baz) >>
-        Child3 `Actually that wasn't so hard.`
-}
-```
-
 ### Conditional components
 
-```js
+```jsx
 var Conditional = ({ shouldShow, showFirstNotSecond }) => (
   <SomeComponent some = "prop">
     {shouldShow &&  
@@ -181,11 +176,11 @@ var Conditional = ({ shouldShow, showFirstNotSecond }) => (
 )
 ```
 ```js
+//automatically provides false if untrue without alternate `else`
+//bracketed can insert a fragment with any number of elements
 
 var Conditional = ({ shouldShow, showFirstNotSecond }) => do {
   SomeComponent(some `prop`), do {
-    //automatically provides false if untrue
-    //bracketed can insert a fragment with any number of elements
 
     if(shouldShow)
       InnerComponent `Hey Whatsup`;
@@ -194,7 +189,7 @@ var Conditional = ({ shouldShow, showFirstNotSecond }) => do {
       TheFirstOne `Hey I'm the first one`;
     else {
       TheSecondOne `I'm actually the second one`;
-      BonusElement `And why bring a friend since it's so easy 💪`;
+      BonusElement `And why not bring a friend since it's so easy 💪`;
     }
   }
 }
@@ -204,7 +199,8 @@ var Conditional = ({ shouldShow, showFirstNotSecond }) => do {
 
 ```js
 const names = ["Bob", "Rick", "Mike", "Joe"];
-
+```
+```jsx
 var Loop = () => (
   <SomeComponent>
     {names.map((name) => (

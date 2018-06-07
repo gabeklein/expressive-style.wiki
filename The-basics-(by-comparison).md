@@ -43,7 +43,9 @@ var Hello = ({ name }) => do {
 var WithKids = () => (
   <SomeComponent>
     <Child1/>
-    <Child2/>
+    <Child2>
+      <Child3/>
+    </Child2>
   </SomeComponent>
 )
 ```

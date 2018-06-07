@@ -36,6 +36,30 @@ var Hello = ({ name }) => do {
 }
 ```
 
+### What about children?
+
+```js
+var WithKids = () => (
+  <SomeComponent>
+    <Child1/>
+    <Child2/>
+  </SomeComponent>
+)
+```
+```js
+//each `do{}` represents a new context within the element it's affixed to
+//empty parenthesis are optional
+
+var WithKids = () => do {
+  SomeComponent(), do {
+    Child1(); 
+    Child2, do {
+      Child3;
+    };
+  }
+}
+```
+
 ### Let's see props
 
 ```js
@@ -43,41 +67,46 @@ var WithProps = ({ baz }) => (
   <SomeComponent 
     foo = "bar" 
     bar = {baz}
+    baz = "foo"
   />
 )
 ```
-
 ```js
 //this doesn't actually set any variables
 //name = value as an argument works pretty straight forward
+//named template, also shorthand for text props (when an argument)
 
 var WithProps = ({ baz }) => do {
   SomeComponent(
     foo = "bar",
-    bar = baz
+    bar = baz,
+    baz `foo`
   );
 }
 ```
 
-### What about children?
+### Spread Props, Truthy Props, and object-style inclusions
 
 ```js
-var WithKids = ({ baz }) => (
-  <SomeComponent>
-    <Child1 foo = "bar"/>
-    <Child2 bar = {baz}/>
+//isSpecial = "true"
+
+var WithPassThroughProps = ({ foo, ...rest }) => (
+  <SomeComponent isSpecial { ...rest } />
+    <AnotherComponent 
+      foo = {foo} 
+      bar = "baz" 
+      baz = 3 />
   </SomeComponent>
 )
 ```
-
 ```js
-//each `do{}` represents a new context within the element it's affixed to
-//named template, also shorthand for text props (when an argument)
-
-var WithKids = ({ baz }) => do {
-  SomeComponent, do {
-    Child1(foo `bar`); 
-    Child2(bar = baz);
+var WithPassThroughProps = ({ foo, ...rest }) => do {
+  SomeComponent(isSpecial, ...rest), do {
+    AnotherComponent(
+      +foo, 
+      bar `baz`, 
+      baz = 3
+    )
   }
 }
 ```
@@ -94,7 +123,6 @@ var WithBoth = ({ baz, ipsum }) => (
   </SomeComponent>
 )
 ```
-
 ```js
 var WithBoth = ({ baz, ipsum }) => do {
   SomeComponent, do {
@@ -123,7 +151,6 @@ var DeeplyNested = ({ baz, ipsum }) => (
   </SomeComponent>
 )
 ```
-
 ```js
 var DeeplyNested = ({ baz, ipsum }) => do {
   //right-hand side of `>>` is parsed element-child of left-hand
@@ -150,7 +177,6 @@ var Conditional = ({ shouldShow, showFirstNotSecond }) => (
   </SomeComponent>
 )
 ```
-
 ```js
 
 var Conditional = ({ shouldShow, showFirstNotSecond }) => do {
@@ -184,7 +210,6 @@ var Loop = () => (
   </SomeComponent>
 )
 ```
-
 ```js
 var Loop = () => do {
   SomeComponent, do {
@@ -194,4 +219,5 @@ var Loop = () => do {
 }
 ```
 
-And that's it for simple comparisons! Further features can't even be replicated in stateless JSX.
+### But wait, Theres more!
+That's it for simple comparisons! Further features can't even be replicated in stateless JSX. Check out next page for more things that expressive can do which JSX outright cannot.

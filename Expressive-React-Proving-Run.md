@@ -12,10 +12,10 @@ var Hello = () => (
 )
 ```
 ```js
-var Hello = () => do {
-  //left hand side of `>` is non-parsed simple child of element.
-  //Anything can go there, vars, math, calls, etc.
+//left hand side of `>` is non-parsed simple child of element.
+//Anything can go there, vars, math, calls, etc.
 
+var Hello = () => do {
   span > "Hello Expressive";
 }
 ```
@@ -28,10 +28,10 @@ var Hello = ({ name }) => (
 )
 ```
 ```js
-var Hello = ({ name }) => do {
-  //named template, shorthand for element with innerText
-  //converts to simple string if no insertions present, so use it anywhere
+//named template, shorthand for element with innerText
+//converts to simple string if no insertions present, so use it anywhere
 
+var Hello = ({ name }) => do {
   span `Hello ${name}`;
 }
 ```
@@ -48,10 +48,10 @@ var WithProps = ({ baz }) => (
 ```
 
 ```js
-var WithProps = ({ baz }) => do {
-  //this doesn't actually set any variables
-  //name = value as an argument works pretty straight forward
+//this doesn't actually set any variables
+//name = value as an argument works pretty straight forward
 
+var WithProps = ({ baz }) => do {
   SomeComponent(
     foo = "bar",
     bar = baz
@@ -71,10 +71,10 @@ var WithKids = ({ baz }) => (
 ```
 
 ```js
+//named template, also shorthand for text props (when an argument)
+
 var WithKids = ({ baz }) => do {
   SomeComponent, do {
-    //named template, also shorthand for text props (when an argument)
-
     Child1(foo `bar`); 
     Child2(bar = baz);
   }
@@ -155,6 +155,7 @@ var Conditional = ({ shouldShow, showFirstNotSecond }) => (
 var Conditional = ({ shouldShow, showFirstNotSecond }) => do {
   SomeComponent(some `prop`), do {
     //automatically provides false if untrue
+    //bracketed can insert a fragment with any number of elements
 
     if(shouldShow)
       InnerComponent `Hey Whatsup`;
@@ -162,10 +163,8 @@ var Conditional = ({ shouldShow, showFirstNotSecond }) => do {
     if(showFirstNotSecond)
       TheFirstOne `Hey I'm the first one`;
     else {
-      //can insert a fragment with any number of elements
-
       TheSecondOne `I'm actually the second one`;
-      BonusElement `And why bring a friend since it's so easy 💪`
+      BonusElement `And why bring a friend since it's so easy 💪`;
     }
   }
 }

@@ -7,12 +7,11 @@ Only examples here are ones where JSX *is even comparable* in functionality with
 ### Hello World
 
 ```js
-//JSX
 var Hello = () => (
   <span>Hello World</span>
 )
-
-//Expressive React
+```
+```js
 var Hello = () => do {
   //left hand side of `>` is non-parsed simple child of element.
   //Anything can go there, vars, math, calls, etc.
@@ -24,12 +23,11 @@ var Hello = () => do {
 ### Hello Somebody
 
 ```js
-//JSX
 var Hello = ({ name }) => (
   <span>Hello {name}</span>
 )
-
-//Expressive React
+```
+```js
 var Hello = ({ name }) => do {
   //named template, shorthand for element with innerText
   //converts to simple string if no insertions present, so use it anywhere
@@ -41,15 +39,15 @@ var Hello = ({ name }) => do {
 ### Let's see props
 
 ```js
-//JSX
 var WithProps = ({ baz }) => (
   <SomeComponent 
     foo = "bar" 
     bar = {baz}
   />
 )
+```
 
-///Expressive
+```js
 var WithProps = ({ baz }) => do {
   //this doesn't actually set any variables
   //name = value as an argument works pretty straight forward
@@ -64,15 +62,15 @@ var WithProps = ({ baz }) => do {
 ### What about children?
 
 ```js
-//JSX
 var WithKids = ({ baz }) => (
   <SomeComponent>
     <Child1 foo = "bar"/>
     <Child2 bar = {baz}/>
   </SomeComponent>
 )
+```
 
-///Expressive
+```js
 var WithKids = ({ baz }) => do {
   SomeComponent, do {
     //named template, also shorthand for text props (when an argument)
@@ -86,7 +84,6 @@ var WithKids = ({ baz }) => do {
 ### What about children *and* props?
 
 ```js
-//JSX
 var WithBoth = ({ baz, ipsum }) => (
   <SomeComponent
     lorem = { ipsum }
@@ -95,8 +92,9 @@ var WithBoth = ({ baz, ipsum }) => (
     <Child2 bar = {baz}>World</Child2>
   </SomeComponent>
 )
+```
 
-///Expressive
+```js
 var WithBoth = ({ baz, ipsum }) => do {
   SomeComponent, do {
     //props and children can exist in same space
@@ -114,7 +112,6 @@ var WithBoth = ({ baz, ipsum }) => do {
 ### Nested Elements (elements wrapping only one child)
 
 ```js
-//JSX
 var DeeplyNested = ({ baz, ipsum }) => (
   <SomeComponent some = "prop">
     <Child1 foo = "bar">
@@ -124,8 +121,9 @@ var DeeplyNested = ({ baz, ipsum }) => (
     </Child1>
   </SomeComponent>
 )
+```
 
-///Expressive
+```js
 var DeeplyNested = ({ baz, ipsum }) => do {
   //right-hand side of `>>` is parsed element-child of left-hand
 
@@ -139,7 +137,6 @@ var DeeplyNested = ({ baz, ipsum }) => do {
 ### Conditional components
 
 ```js
-//JSX
 var Conditional = ({ shouldShow, showFirstNotSecond }) => (
   <SomeComponent some = "prop">
     {shouldShow &&  
@@ -151,17 +148,25 @@ var Conditional = ({ shouldShow, showFirstNotSecond }) => (
     }
   </SomeComponent>
 )
+```
 
-///Expressive
+```js
+
 var Conditional = ({ shouldShow, showFirstNotSecond }) => do {
   SomeComponent(some `prop`), do {
+    //automatically provides false if untrue
+
     if(shouldShow)
       InnerComponent `Hey Whatsup`;
 
     if(showFirstNotSecond)
       TheFirstOne `Hey I'm the first one`;
-    else
+    else {
+      //can insert a fragment with any number of elements
+
       TheSecondOne `I'm actually the second one`;
+      BonusElement `And why bring a friend since it's so easy 💪`
+    }
   }
 }
 ```
@@ -171,7 +176,6 @@ var Conditional = ({ shouldShow, showFirstNotSecond }) => do {
 ```js
 const names = ["Bob", "Rick", "Mike", "Joe"];
 
-//JSX
 var Loop = () => (
   <SomeComponent>
     {names.map((name) => (
@@ -179,8 +183,9 @@ var Loop = () => (
     ))}
   </SomeComponent>
 )
+```
 
-///Expressive
+```js
 var Loop = () => do {
   SomeComponent, do {
     for(const name of names)

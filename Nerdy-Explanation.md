@@ -14,7 +14,7 @@ Ok, so how can we do this differently?
 ### Meet the `do` expression 
 > Something you may have never seen before but are going to see now a *lot* of, in this syntax, is the Do-Expression. It's basically a ` do {} while(_) ` statement but without the `while`. It only exists because of [this proposal](https://github.com/tc39/proposal-do-expressions) and usable in babel with [this plugin](https://babeljs.io/docs/plugins/transform-do-expressions/). 
 >
-> Read it? Well maybe you'll agree with me then... The use-case is kinda weak. So, I did what any other enterprising developer would do: I went all eminent-domain on that sh*t and build something better. 😤
+> Read it? Well maybe you'll agree with me then... The use-case is kinda weak. So, I did what any other enterprising developer would do: I went all eminent-domain on it and build something better. 😤
 
 Anyway the expression looks like this. `do { /* do stuff */ }` What's crucial about this piece is that, inside of it, you can put anything you want in it, like functions, statements (e.g. `if` and `for`), and etc. However, outwardly it's an **expression**. This means it can be returned, used in arguments, and assigned to variables. You'll see why this is cool in a second, I promise.
 

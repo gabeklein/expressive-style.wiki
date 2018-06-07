@@ -1,5 +1,5 @@
 
-## OK so what is actually going on here?
+## OK so how do we actually make elements with expressive?
 
 Let's start simple. Imagine we are in a stateless component function and we want to return some react elements. Usually we would accomplish it like this.
 

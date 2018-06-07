@@ -14,7 +14,27 @@ var Hello = () => (
 
 //Expressive React
 var Hello = () => do {
+  //left hand side of `>` is non-parsed simple child of element.
+  //Anything can go there, vars, math, calls, etc.
+
   span > "Hello Expressive";
+}
+```
+
+### Hello Somebody
+
+```js
+//JSX
+var Hello = ({ name }) => (
+  <span>Hello {name}</span>
+)
+
+//Expressive React
+var Hello = ({ name }) => do {
+  //named template, shorthand for element with innerText
+  //converts to simple string if no insertions present, so use it anywhere
+
+  span `Hello ${name}`;
 }
 ```
 
@@ -31,6 +51,9 @@ var WithProps = ({ baz }) => (
 
 ///Expressive
 var WithProps = ({ baz }) => do {
+  //this doesn't actually set any variables
+  //name = value as an argument works pretty straight forward
+
   SomeComponent(
     foo = "bar",
     bar = baz
@@ -52,7 +75,9 @@ var WithKids = ({ baz }) => (
 ///Expressive
 var WithKids = ({ baz }) => do {
   SomeComponent, do {
-    Child1(foo `bar`); //named template, shorthand for text props
+    //named template, also shorthand for text props (when an argument)
+
+    Child1(foo `bar`); 
     Child2(bar = baz);
   }
 }
@@ -74,16 +99,19 @@ var WithBoth = ({ baz, ipsum }) => (
 ///Expressive
 var WithBoth = ({ baz, ipsum }) => do {
   SomeComponent, do {
+    //props and children can exist in same space
+    //assignments are props. Calls, strings, and sequences are elements.
+
     lorem = ipsum;
     something = "else";
 
-    Child1(foo `bar`) > "Hello";
-    Child2(bar = baz) > "World";
+    Child1(foo `bar`) `Hello`;
+    Child2(bar = baz) `World`;
   }
 }
 ```
 
-### What about nested elements? That usually sucks.
+### Nested Elements (elements wrapping only one child)
 
 ```js
 //JSX
@@ -99,14 +127,16 @@ var DeeplyNested = ({ baz, ipsum }) => (
 
 ///Expressive
 var DeeplyNested = ({ baz, ipsum }) => do {
+  //right-hand side of `>>` is parsed element-child of left-hand
+
   SomeComponent(some `prop`) >>
-    Child1(foo `bar`) >>
+    Child1(foo `bar`) >> 
       Child2(bar = baz) >>
-        Child3 > "Actually that wasn't so hard."
+        Child3 `Actually that wasn't so hard.`
 }
 ```
 
-### Try this on for size. Conditional components.
+### Conditional components
 
 ```js
 //JSX
@@ -126,17 +156,17 @@ var Conditional = ({ shouldShow, showFirstNotSecond }) => (
 var Conditional = ({ shouldShow, showFirstNotSecond }) => do {
   SomeComponent(some `prop`), do {
     if(shouldShow)
-      InnerComponent > "Hey Whatsup";
+      InnerComponent `Hey Whatsup`;
 
     if(showFirstNotSecond)
-      TheFirstOne > "Hey I'm the first one";
+      TheFirstOne `Hey I'm the first one`;
     else
-      TheSecondOne > "I'm actually the second one";
+      TheSecondOne `I'm actually the second one`;
   }
 }
 ```
 
-### Oh you think you're cool huh? Make components from an array tough guy.
+### Iterated Components from an Array
 
 ```js
 const names = ["Bob", "Rick", "Mike", "Joe"];
@@ -154,8 +184,9 @@ var Loop = () => (
 var Loop = () => do {
   SomeComponent, do {
     for(const name of names)
-      div `Hello ${name} nice to meet you!` 
-      //named template, shorthand for element & innerText;
+      div `Hello ${name} nice to meet you!`
   }
 }
 ```
+
+And that's it for simple comparisons! Further features can't even be replicated in stateless JSX.

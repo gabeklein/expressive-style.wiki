@@ -2,7 +2,7 @@
 
 Here we're going to rapid-fire apples-for-apples comparisons between JSX and equivalent Expressive code. That way you can get a sense of why expressive is easier on the eyes. If you want to understand what you're looking at, check [here](https://github.com/gabeklein/expressive-react/wiki/Nerdy-Explanation) for a step-by-step run down.
 
-Only examples here are ones where JSX *is even comparable* in functionality without being full blown components.
+Only examples here are ones where JSX *is even comparable* in functionality without being full blown components. More after the break.
 
 ### Hello World
 

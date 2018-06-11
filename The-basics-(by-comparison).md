@@ -67,12 +67,14 @@ var WithKids = () => do {
 ### Nested Elements (elements wrapping only one child)
 
 ```jsx
-var DeeplyNested = ({ baz, ipsum }) => (
-  <Parent some = "prop">
+var DeeplyNested = ({ baz, prop }) => (
+  <Parent 
+    some = "prop", 
+    another = { prop }>
     <Child foo = "bar">
       <GrandChild bar = {baz}>
         <GreatGrandChild>
-          <AmazingGrandChild>When will it end??</AmazingGrandChild>
+          <ExcellentGrandChild>When will it end??</ExcellentGrandChild>
         </GreatGrandChild>
       </GrandChild>
     </Child>
@@ -82,12 +84,15 @@ var DeeplyNested = ({ baz, ipsum }) => (
 ```js
 //right-hand side of `>>` is parsed element-child of left-hand
 
-var DeeplyNested = ({ baz, ipsum }) => do {
-  Parent(some `prop`) >>
+var DeeplyNested = ({ baz, prop }) => do {
+  Parent(
+    some `prop`, 
+    another = prop
+  ) >>
     Child(foo `bar`) >> 
       GrandChild(bar = baz) >>
         GreatGrandChild >> 
-          AmazingGrandChild `Actually that wasn't so hard.`
+          ExcellentGrandChild `Actually that wasn't so hard.`
 }
 ```
 

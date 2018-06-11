@@ -64,38 +64,6 @@ var WithKids = () => do {
 }
 ```
 
-### Nested Elements (elements wrapping only one child)
-
-```jsx
-var DeeplyNested = ({ baz, prop }) => (
-  <Parent 
-    some = "prop", 
-    another = { prop }>
-    <Child foo = "bar">
-      <GrandChild bar = {baz}>
-        <GreatGrandChild>
-          <ExcellentGrandChild>When will it end??</ExcellentGrandChild>
-        </GreatGrandChild>
-      </GrandChild>
-    </Child>
-  </Parent>
-)
-```
-```js
-//right-hand side of `>>` is parsed element-child of left-hand
-
-var DeeplyNested = ({ baz, prop }) => do {
-  Parent(
-    some `prop`, 
-    another = prop
-  ) >>
-    Child(foo `bar`) >> 
-      GrandChild(bar = baz) >>
-        GreatGrandChild >> 
-          ExcellentGrandChild `Actually that wasn't so hard.`
-}
-```
-
 ### Let's see props
 
 ```jsx
@@ -121,6 +89,39 @@ var WithProps = ({ baz }) => do {
 }
 ```
 
+
+### Nested Elements (elements wrapping only one child)
+
+```jsx
+var DeeplyNested = ({ baz, prop }) => (
+  <Parent 
+    some = "prop", 
+    another = { prop }>
+    <Child foo = "bar">
+      <GrandChild bar = {baz}>
+        <GreatGrandChild>
+          <ExcellentGrandChild>When will it end??</ExcellentGrandChild>
+        </GreatGrandChild>
+      </GrandChild>
+    </Child>
+  </Parent>
+)
+```
+```js
+//right-hand side of `>>` is parsed element-child of left-hand
+
+var DeeplyNested = ({ baz, prop }) => do {
+  Parent(
+    some `prop`, 
+    another = prop
+  )
+  >> Child(foo `bar`)
+  >> GrandChild(bar = baz)
+  >> GreatGrandChild 
+  >> ExcellentGrandChild `Actually that wasn't so hard.`
+}
+```
+
 ### Spread Props, Truthy Props, and even Object-style inclusions
 
 ```jsx
@@ -128,14 +129,22 @@ var WithProps = ({ baz }) => do {
 
 var WithPassThroughProps = ({ foo, ...rest }) => (
   <SomeComponent isSpecial { ...rest } />
-    <AnotherComponent foo = {foo} bar = "baz" baz = {3} />
+    <AnotherComponent 
+      foo = {foo} 
+      bar = "baz" 
+      baz = {3} />
   </SomeComponent>
 )
 ```
 ```js
+// you may also indent, format nested elements as you prefer.
+
 var WithPassThroughProps = ({ foo, ...rest }) => do {
   SomeComponent(isSpecial, ...rest) >>
-    AnotherComponent(+foo, bar `baz`, baz = 3)
+    AnotherComponent(+foo, 
+      bar `baz`, 
+      baz = 3
+    )
 }
 ```
 
@@ -182,7 +191,7 @@ var Conditional = ({ shouldShow, showFirstNotSecond }) => (
 )
 ```
 ```js
-//automatically provides false if untrue without alternate `else`
+//automatically provides false if untrue without alternate clause
 //bracketed can insert a fragment with any number of elements
 
 var Conditional = ({ shouldShow, showFirstNotSecond }) => do {

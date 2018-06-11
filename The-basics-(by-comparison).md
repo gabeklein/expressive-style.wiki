@@ -50,7 +50,7 @@ var WithKids = () => (
 )
 ```
 ```js
-//each `do{}` represents a new context within the element it's affixed to
+//each `do{}` represents a new context within the element it's affixed to, similar to a function body.
 //empty parens are optional
 
 var WithKids = () => do {

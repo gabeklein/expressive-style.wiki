@@ -25,11 +25,9 @@ Let's do that same thing, as above, with expressive/XJS. <br/><br/>
 
 # Entry Points
 
-> In order to start coding in XJS, we need to enter into its context.
-<br/>
-When you assign or return with `do { ... }` the result will be effectively the same as when you `return ( <.../> )` 
-<br/>
-Expressive will implictly return any element(s) found in scope. If multiple, will return a fragment with elements in it.
+> In order to start coding in XJS, we need to enter into its context. 
+<br/> When you assign or return with `do { ... }` the result will be effectively the same as when you `return ( <.../> )` 
+<br/> Expressive will implictly return any element(s) found in scope. If multiple, will return a fragment with elements in it.
 
 > We'll get into that properly later, but for clarification `Element()` here means one inclusion of an element of its given name. Nothing actually is called as a function (your first example of XJS reinterpeting), and parenthesis are optional.
 
